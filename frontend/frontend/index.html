@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Seat Allocation System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Smart Seat Allocation System</h1>
+            <p>Automated training session management — no overbooking, no duplicates, no errors</p>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Sessions Panel -->
+        <section class="panel" id="sessions-panel">
+            <div class="panel-header">
+                <h2>Training Sessions</h2>
+                <button class="refresh-btn" onclick="loadSessions()">Refresh</button>
+            </div>
+            <div id="sessions-list">
+                <div class="loading">Loading sessions...</div>
+            </div>
+        </section>
+
+        <!-- Allocate Form Panel -->
+        <section class="panel" id="allocate-panel">
+            <div class="panel-header">
+                <h2>Allocate Participant</h2>
+            </div>
+
+            <div class="form-group">
+                <label for="participant-select">Participant</label>
+                <select id="participant-select">
+                    <option value="">Select participant...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="session-select">Session</label>
+                <select id="session-select">
+                    <option value="">Select session...</option>
+                </select>
+            </div>
+
+            <button class="allocate-btn" id="allocate-btn">
+                Allocate Seat
+            </button>
+
+            <div id="allocate-result"></div>
+
+            <div class="divider"></div>
+
+            <div class="panel-header">
+                <h2>Cancel Allocation</h2>
+            </div>
+
+            <div class="form-group">
+                <label for="cancel-participant-select">Participant</label>
+                <select id="cancel-participant-select">
+                    <option value="">Select participant...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="cancel-session-select">Session</label>
+                <select id="cancel-session-select">
+                    <option value="">Select session...</option>
+                </select>
+            </div>
+
+            <button class="cancel-btn" id="cancel-btn">
+                Cancel Allocation
+            </button>
+
+            <div id="cancel-result"></div>
+        </section>
+
+        <!-- Allocations Panel -->
+        <section class="panel" id="allocations-panel">
+            <div class="panel-header">
+                <h2>Active Allocations</h2>
+                <button class="refresh-btn" onclick="loadAllocations()">Refresh</button>
+            </div>
+            <div id="allocations-list">
+                <div class="loading">Loading allocations...</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Load JS files in correct order -->
+    <script src="js/api.js"></script>
+    <script src="js/sessions.js"></script>
+    <script src="js/allocations.js"></script>
+    <script src="js/allocate.js"></script>
+
+</body>
+</html>
